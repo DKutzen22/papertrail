@@ -1,0 +1,27 @@
+---
+format:
+  typst:
+    margin:
+      x: 0.62in
+      y: 0.55in
+    fontsize: 9.5pt
+output-file: "Dalton_Kutzen-Resume"
+---
+
+```{=typst}
+#import "00-formatters.typ": *
+#show: heading-style
+
+// This will filter by the show-in value
+#let doc = "resume"
+
+#render-contact()
+#render-experiences(title: "Education", path: data-dir + "/education.yml", target: doc)
+#render-experiences(title: "Research & Professional Experience", path: data-dir + "/experience.yml", target: doc)
+#render-research(title: "Publications & Preprints", path: data-dir + "/publications.yml", target: doc)
+#render-research(title: "Presentations & Posters", path: data-dir + "/presentations.yml", target: doc)
+#render-experiences(title: "Projects", path: data-dir + "/projects.yml", target: doc)
+#render-skills(title: "Skills", path: data-dir + "/skills.yml",target: doc)
+#render-experiences(title: "Leadership & Service", path: data-dir + "/leadership.yml", target: doc)
+#render-awards(title: "Honors & Awards", path: data-dir + "/awards.yml",target: doc)
+```

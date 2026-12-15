@@ -1,0 +1,35 @@
+- title: "Bioinformatics Researcher"
+  organization: "Terooatea Lab, Brigham Young University"
+  location: "Provo, UT"
+  dates: "Aug 2026 – Present"
+  show_in: [cv]
+  details:
+    - "Developed computational methods and benchmark evaluations for high-dimensional single-cell RNA-seq (scRNA-seq) and pooled Perturb-seq screens (`anchor-op`)."
+    - "Evaluated whether additive-input models generalize to unseen perturbation targets in pooled Perturb-seq screens."
+
+- title: "Research Assistant"
+  organization: "Grose Lab, Brigham Young University"
+  location: "Provo, UT"
+  dates: "Sep 2025 – Present"
+  show_in: [resume, cv]
+  details:
+    - "Prepared media, cultured bacteriophages with bacterial hosts, and conducted plaque and spot assays to evaluate phage activity and host interactions."
+    - "Performed bioinformatic analyses to annotate and compare phage genomes, creating the **Phantom** Snakemake pipeline for reproducible annotation."
+    - "Integrated wet lab microbiology techniques with computational genomics to investigate phage diversity, host range, and therapeutic applications."
+
+- title: "IT Service Desk Supervisor"
+  organization: "College of Life Sciences, Brigham Young University"
+  location: "Provo, UT"
+  dates: "May 2026 – Present"
+  show_in: [resume, cv]
+  details:
+    - "Mentor student technicians in troubleshooting best practices and train new hires on Life Sciences IT infrastructure (AD/Entra ID, Intune, Jamf Pro, HaloITSM/ServiceNow) and clear user communication."
+    - "Led the migration of asset management from HaloITSM to Oomnitza, ran asset audits, and consolidated Intune, GPO, and Jamf Pro policies during our AD-to-Intune transition to reduce duplication and manual intervention."
+
+- title: "IT Service Desk Technician"
+  organization: "College of Life Sciences, Brigham Young University"
+  location: "Provo, UT"
+  dates: "Aug 2025 – May 2026"
+  show_in: [resume, cv]
+  details:
+    - "Supported deployment, patching (Automox, Action1), vulnerability remediation (CrowdStrike Falcon, Humio), encryption (BitLocker, FileVault), and network/endpoint maintenance across 1,000+ campus workstations (Windows/macOS) serving 5,000+ users."

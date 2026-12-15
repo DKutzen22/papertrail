@@ -1,0 +1,44 @@
+- category: Computational Biology
+  skills: 
+    - Comparative Genomics
+    - Snakemake
+    - Conda
+    - Biopython
+  show_in: [resume, cv]
+
+- category: Wet Lab & Molecular Biology
+  skills: 
+    - Phage & Bacterial Culturing
+    - Plaque & Spot Assays
+    - Host Range Testing
+    - Media Preparation
+    - Agarose Gel Electrophoresis
+  show_in: [resume, cv]
+
+- category: Programming & Data
+  skills: 
+    - Python
+    - R
+    - Bash
+    - PowerShell
+    - Git
+    - pandas
+    - tidyverse
+    - ggplot2
+    - Quarto
+  show_in: [resume, cv]
+
+- category: IT & Systems Infrastructure
+  skills: 
+    - Active Directory & Entra ID (GPO, LAPS)
+    - Intune & Autopilot
+    - Jamf Pro & Apple School Manager
+    - CrowdStrike Falcon & Humio
+    - Automox & Action1
+    - Oomnitza
+    - HaloITSM & ServiceNow
+    - BitLocker & FileVault
+    - "Linux, Proxmox & Docker"
+    - Technical Mentoring
+    - Documentation
+  show_in: [resume, cv]

@@ -1,0 +1,13 @@
+- title: "[Phantom — Bacteriophage Analysis Workflow](https://github.com/dkutzen22/phantom)"
+  dates: "Jun 2026 – Present"
+  details:
+    - "Modular Snakemake pipeline for phage genome annotation and downstream comparative analysis."
+    - "Uses isolated Conda environments and declarative workflow rules to make runs reproducible across systems."
+  show_in: [resume, cv]
+
+- title: "[Self-Hosted Systems and Infrastructure](https://github.com/dkutzen22)"
+  dates: "Dec 2025 - Present"
+  details:
+    - "Built a Linux-based environment for code hosting, containers, services, and research project organization."
+    - "Applied infrastructure-as-code and documentation practices to reduce configuration drift."
+  show_in: [cv]
