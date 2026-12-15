@@ -1,8 +1,15 @@
-# Papertrail - Resume as Code
+# Papertrail — Résumé as Code
 
-A reproducible Resume and CV combo built with [Quarto](https://quarto.org/) and rendered to PDF with [Typst](https://typst.app/).
+A reproducible Résumé and CV engine built with [Quarto](https://quarto.org/) and rendered to PDF with [Typst](https://typst.app/), paired with an optional Cloudflare R2 + Worker publishing pipeline for live PDFs, immutable snapshots, and a `/history` index.
 
-The resume content lives in `.yml` files in the `/data` directory, making it easy to maintain in Git, tailor for different applications, and regenerate without manually editing a PDF.
+The sample persona (**Jordan Avery**) is stored in `.yml` files under `data/`, making it easy to maintain in Git, tailor for different applications, and regenerate without manually editing a PDF.
+
+## Quick Start & Customization
+
+1. **Edit your identity:** Update `title`, `email`, `github`, and `linkedin` in `_quarto.yml`, and set `output-file` in `01-cv.qmd` and `02-resume.qmd` (plus the download filenames in `worker/src/index.ts` and `.github/workflows/publish-documents.yml` if using the Worker).
+2. **Replace sample persona data:** Edit the YAML files in `data/` (`education.yml`, `experience.yml`, `publications.yml`, `presentations.yml`, `projects.yml`, `skills.yml`, `leadership.yml`, `awards.yml`).
+3. **Render locally:** Run `quarto render` to clear/regenerate `output/` PDFs (`output/Jordan_Avery-CV.pdf` and `output/Jordan_Avery-Resume.pdf` by default).
+4. **Deploy (optional):** Configure `worker/wrangler.toml` (`name`, `bucket_name`, and optional custom domain route `cv.example.com`), add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` repository secrets, and push to `main` (or trigger **Publish CV and resume** manually).
 
 ## Requirements
 
@@ -27,10 +34,6 @@ quarto check
 ├── 01-cv.qmd                   # CV master document (multi-page, comprehensive)
 ├── 02-resume.qmd               # Resume master document (1-page, focused)
 ├── data/                       # Modular .yml files with all relevant info
-│   ├── example-experiences.yml # Example formatting for the render-experiences function
-│   ├── example-research.yml    # Example formatting for the render-research function
-│   ├── example-skills.yml      # Example formatting for the render-skills function
-│   ├── example-awards.yml      # Example formatting for the render-awards function
 │   ├── awards.yml
 │   ├── education.yml
 │   ├── experience.yml
@@ -40,10 +43,10 @@ quarto check
 │   ├── publications.yml
 │   └── skills.yml 
 ├── README.md                   # Project documentation
-├── worker/                     # Cloudflare Worker serving cv.kutzen.org from R2
+├── worker/                     # Optional Cloudflare Worker for R2 snapshot hosting
 └── output/                     # Rendered PDFs
-    ├── Dalton_Kutzen-Resume.pdf
-    └── Dalton_Kutzen-CV.pdf
+    ├── Jordan_Avery-Resume.pdf
+    └── Jordan_Avery-CV.pdf
 ```
 
 ## Configuration
@@ -53,7 +56,7 @@ quarto check
 Project-wide identity and contact links are configured in `_quarto.yml`:
 
 ```yaml
-title: "Dalton Kutzen"
+title: "Jordan Avery"
 format:
   typst:
     papersize: us-letter
@@ -61,9 +64,9 @@ format:
 
 config:
   data-dir: "data"
-  email: "dalton@kutzen.org"
-  github: "dkutzen22"
-  linkedin: "daltonkutzen"
+  email: "jordan@example.com"
+  github: "jordan-avery-example"
+  linkedin: "jordan-avery-example"
 ```
 
 - `title` sets the header name displayed at the top of both the CV and résumé.
@@ -75,7 +78,7 @@ Edit the YAML front matter at the top of `01-cv.qmd` or `02-resume.qmd`:
 
 ```yaml
 ---
-output-file: "Dalton_Kutzen-Resume"
+output-file: "Jordan_Avery-Resume"
 ---
 ```
 
@@ -84,13 +87,13 @@ output-file: "Dalton_Kutzen-Resume"
 For example:
 
 ```yaml
-output-file: "Dalton_Kutzen-IT-Resume"
+output-file: "Jordan_Avery-Systems-Resume"
 ```
 
 will generate:
 
 ```text
-output/Dalton_Kutzen-IT-Resume.pdf
+output/Jordan_Avery-Systems-Resume.pdf
 ```
 
 ### Use Markdown in Display Fields
@@ -100,16 +103,16 @@ The shared `prep()` function converts fields selected through `markdown-fields` 
 For example, when `title` and `details` are converted:
 
 ```yaml
-- title: "[Phantom — Bacteriophage Analysis Workflow](https://github.com/dkutzen22/phantom)"
+- title: "[HelixFlow — Viral Genome Annotation Engine](https://github.com/jordan-avery-example/helixflow)"
   details:
-    - "Modular Snakemake pipeline for phage genome annotation and downstream comparative analysis."
+    - "Modular Snakemake and Apptainer workflow for automated viral assembly QC, ORF prediction, and normalized SQLite export."
   show_in: [resume, cv]
 ```
 
 will generate:
 
-> ***[Phantom — Bacteriophage Analysis Workflow](https://github.com/dkutzen22/phantom)***
-> - Modular Snakemake pipeline for phage genome annotation and downstream comparative analysis.
+> ***[HelixFlow — Viral Genome Annotation Engine](https://github.com/jordan-avery-example/helixflow)***
+> - Modular Snakemake and Apptainer workflow for automated viral assembly QC, ORF prediction, and normalized SQLite export.
 
 All display fields except `show_in` are converted by default.
 
@@ -126,13 +129,13 @@ Supported formatting includes Markdown emphasis and links:
 As a project convention, quote single-line display text:
 
 ```yaml
-organization: "Terooatea Lab, Brigham Young University"
+organization: "Kestrel Microbial Systems Lab, Cascadia Institute of Technology"
 ```
 
 For Markdown links, quote the whole value:
 
 ```yaml
-title: "[Phantom — Bacteriophage Analysis Workflow](https://github.com/dkutzen22/phantom)"
+title: "[HelixFlow — Viral Genome Annotation Engine](https://github.com/jordan-avery-example/helixflow)"
 ```
 
 For longer text, use a folded block:
@@ -140,8 +143,8 @@ For longer text, use a folded block:
 ```yaml
 details:
   - >-
-    Modular Snakemake pipeline for phage genome annotation
-    and downstream comparative analysis.
+    Modular Snakemake and Apptainer workflow for automated viral
+    assembly QC, ORF prediction, and normalized SQLite export.
 ```
 
 Keep actual numbers and booleans unquoted when their data types matter:
@@ -223,28 +226,28 @@ quarto render 02-resume.qmd --to typst
 The rendered PDFs are saved to:
 
 ```text
-output/Dalton_Kutzen-Resume.pdf
-output/Dalton_Kutzen-CV.pdf
+output/Jordan_Avery-Resume.pdf
+output/Jordan_Avery-CV.pdf
 ```
 
 The output directory is configured under `project.output-dir` in `_quarto.yml`.
 
-## Publishing (`cv.kutzen.org`)
+## Publishing & Snapshot History (Cloudflare R2 + Worker)
 
-Pushes to `main` (touching `data/**`, `*.qmd`, `*.typ`, `_quarto.yml`, or `worker/**`) and manual `workflow_dispatch` runs render both PDFs and publish them to Cloudflare R2 (`papertrail-snapshots`), served at `https://cv.kutzen.org` by the Worker in `worker/`.
+Pushes to `main` (touching `data/**`, `*.qmd`, `*.typ`, `_quarto.yml`, or `worker/**`) and manual `workflow_dispatch` runs render both PDFs and publish them to Cloudflare R2 (`papertrail-snapshots`), served by the Worker in `worker/`.
 
 ### Endpoints
 
-- `https://cv.kutzen.org/` — Live CV (`latest/cv.pdf`, `max-age=300`)
-- `https://cv.kutzen.org/resume` — Live Resume (`latest/resume.pdf`, `max-age=300`)
-- `https://cv.kutzen.org/history` — Monospace HTML index of all snapshots (`?format=json` for JSON, `max-age=60`)
-- `https://cv.kutzen.org/<slug>` — Immutable snapshot PDF (`snapshots/<slug>.pdf`, `max-age=31536000, immutable`; `.pdf` suffix optional)
+- `/` or `/cv` — Live CV (`latest/cv.pdf`, `max-age=300`)
+- `/resume` — Live Resume (`latest/resume.pdf`, `max-age=300`)
+- `/history` — Monospace HTML index of all snapshots (`?format=json` for JSON, `max-age=60`)
+- `/<slug>` — Immutable snapshot PDF (`snapshots/<slug>.pdf`, `max-age=31536000, immutable`; `.pdf` suffix optional)
 
-When triggering the workflow manually via **Actions → Publish CV and resume to cv.kutzen.org → Run workflow**, you can provide an optional `snapshot_title` prefix (e.g. `acme-corp`) to generate `<safe_title>-cv_<yy-mm-dd_HHMM>` and `<safe_title>-resume_<yy-mm-dd_HHMM>` alongside the live aliases.
+When triggering the workflow manually via **Actions → Publish CV and resume → Run workflow**, you can provide an optional `snapshot_title` prefix (e.g. `acme-corp`) to generate `<safe_title>-cv_<yy-mm-dd_HHMM>` and `<safe_title>-resume_<yy-mm-dd_HHMM>` alongside the live aliases.
 
 ### One-Time R2 & Worker Setup
 
-1. Create the R2 bucket and deploy the Worker:
+1. Update `worker/wrangler.toml` (`name = "papertrail-demo"`, `bucket_name`, and optional `[[routes]]` custom domain such as `cv.example.com`), then create the R2 bucket and deploy:
 
    ```bash
    cd worker
@@ -254,6 +257,6 @@ When triggering the workflow manually via **Actions → Publish CV and resume to
    npm run deploy
    ```
 
-2. In GitHub repository **Settings → Secrets and variables → Actions**, add:
-   - `CLOUDFLARE_API_TOKEN` (with **Workers Scripts: Edit**, **Workers Routes: Edit**, and **Workers R2 Storage: Edit** permissions)
-   - `CLOUDFLARE_ACCOUNT_ID`
+2. In GitHub repository **Settings → Secrets and variables → Actions**:
+   - **Secrets:** `CLOUDFLARE_API_TOKEN` (with **Workers Scripts: Edit**, **Workers Routes: Edit**, and **Workers R2 Storage: Edit**) and `CLOUDFLARE_ACCOUNT_ID`
+   - **Variable (optional):** `SITE_URL` (defaults to `https://cv.example.com` in workflow summaries)

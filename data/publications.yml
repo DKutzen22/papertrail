@@ -1,6 +1,13 @@
-- authors: "Fullmer, K. J., **Kutzen, D.**, Terooatea, T. W."
+- authors: "**Avery, J.**, Morales, T., & Chen, L."
   dates: "2026"
-  title: "*Additive-input encoding fails operator-level target-held-out prediction on current Perturb-seq screens*"
-  format: "[Preprint](https://doi.org/10.64898/2026.09.30.755776)"
-  location: "bioRxiv. [[Code]](https://github.com/manarai/Anchor-op)"
+  title: "Reproducible Packaging and Interactive Exploration of Environmental Phage Annotations."
+  format: "Journal of Open Computational Biology, 14(2), 44–59"
+  location: "https://example.org/publications/phage-annotations"
+  show_in: [resume, cv]
+
+- authors: "Chen, L., **Avery, J.**, & Patel, R."
+  dates: "2025"
+  title: "Benchmarking Long-Read Assembly Polishing in Low-Biomass Metagenomes."
+  format: "Preprint, BioArchive"
+  location: "https://example.org/publications/long-read-benchmark"
   show_in: [cv]

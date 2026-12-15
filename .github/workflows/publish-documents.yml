@@ -1,4 +1,4 @@
-name: Publish CV and resume to cv.kutzen.org
+name: Publish CV and resume
 
 on:
   push:
@@ -47,8 +47,8 @@ jobs:
         run: |
           quarto render
 
-          test -s output/Dalton_Kutzen-CV.pdf
-          test -s output/Dalton_Kutzen-Resume.pdf
+          test -s output/Jordan_Avery-CV.pdf
+          test -s output/Jordan_Avery-Resume.pdf
 
       - name: Setup Node.js
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
@@ -79,33 +79,34 @@ jobs:
           fi
 
           ./worker/node_modules/.bin/wrangler r2 object put "papertrail-snapshots/snapshots/${CV_SLUG}.pdf" \
-            --file=output/Dalton_Kutzen-CV.pdf \
+            --file=output/Jordan_Avery-CV.pdf \
             --content-type=application/pdf \
             --remote
 
           ./worker/node_modules/.bin/wrangler r2 object put "papertrail-snapshots/snapshots/${RESUME_SLUG}.pdf" \
-            --file=output/Dalton_Kutzen-Resume.pdf \
+            --file=output/Jordan_Avery-Resume.pdf \
             --content-type=application/pdf \
             --remote
 
           ./worker/node_modules/.bin/wrangler r2 object put "papertrail-snapshots/latest/cv.pdf" \
-            --file=output/Dalton_Kutzen-CV.pdf \
+            --file=output/Jordan_Avery-CV.pdf \
             --content-type=application/pdf \
             --remote
 
           ./worker/node_modules/.bin/wrangler r2 object put "papertrail-snapshots/latest/resume.pdf" \
-            --file=output/Dalton_Kutzen-Resume.pdf \
+            --file=output/Jordan_Avery-Resume.pdf \
             --content-type=application/pdf \
             --remote
 
+          SITE_URL="${{ vars.SITE_URL || 'https://cv.example.com' }}"
           {
             echo "### Published PDFs"
             echo ""
-            echo "- **Live CV:** https://cv.kutzen.org/"
-            echo "- **Live Resume:** https://cv.kutzen.org/resume"
-            echo "- **CV Snapshot:** https://cv.kutzen.org/${CV_SLUG}"
-            echo "- **Resume Snapshot:** https://cv.kutzen.org/${RESUME_SLUG}"
-            echo "- **History:** https://cv.kutzen.org/history"
+            echo "- **Live CV:** ${SITE_URL}/"
+            echo "- **Live Resume:** ${SITE_URL}/resume"
+            echo "- **CV Snapshot:** ${SITE_URL}/${CV_SLUG}"
+            echo "- **Resume Snapshot:** ${SITE_URL}/${RESUME_SLUG}"
+            echo "- **History:** ${SITE_URL}/history"
           } >> "$GITHUB_STEP_SUMMARY"
 
       - name: Check for Worker changes

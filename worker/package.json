@@ -1,5 +1,5 @@
 {
-  "name": "cv-kutzen-org-worker",
+  "name": "papertrail-worker",
   "version": "1.0.0",
   "private": true,
   "type": "module",

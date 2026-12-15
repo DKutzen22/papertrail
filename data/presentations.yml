@@ -1,6 +1,13 @@
-- authors: "Duffy, M. E., **Kutzen, D.**, Grose, J. H."
-  dates: "Apr 2026"
-  title: "*Characterizing Proteus mirabilis Phages for Clinical Applications*"
-  format: "Poster Presentation"
-  location: "American Society for Microbiology, Intermountain Branch Conference, Salt Lake City, UT"
+- authors: "**Avery, J.** & Morales, T."
+  dates: "2025"
+  title: "Containerized Workflow Orchestration for High-Throughput Viral Genomics."
+  format: "Poster"
+  location: "Pacific Northwest Bioinformatics Symposium, Seattle, WA"
+  show_in: [cv]
+
+- authors: "**Avery, J.**"
+  dates: "2024"
+  title: "Automating Reproducible Research Summaries with Quarto and Typst."
+  format: "Lightning Talk"
+  location: "Cascadia Undergraduate Research Colloquium, Seattle, WA"
   show_in: [cv]

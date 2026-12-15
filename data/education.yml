@@ -1,6 +1,8 @@
-- title: "Brigham Young University"
-  degree: "B.S. Molecular Biology"
-  location: "Provo, Utah"
-  dates: "Jan 2025 - Apr 2028 (Expected)"
-# details:
+- title: "B.S. in Computational Biology (Minor in Computer Science)"
+  organization: "Cascadia Institute of Technology"
+  location: "Seattle, WA"
+  dates: "Sep 2022 – May 2026"
+  details:
+    - "GPA: 3.92 / 4.00; Dean's Honors Scholar"
+    - "Relevant Coursework: Algorithms & Data Structures, Statistical Genetics, Distributed Systems, Microbial Genomics"
   show_in: [resume, cv]

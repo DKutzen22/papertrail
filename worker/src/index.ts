@@ -51,7 +51,7 @@ async function servePdf(
   headers.set('Content-Length', String(object.size));
   applySecurityHeaders(
     headers,
-    "default-src 'none'; frame-ancestors https://www.kutzen.org https://kutzen.org"
+    "default-src 'none'; frame-ancestors 'self' https://example.com https://www.example.com"
   );
 
   const body = isHead ? null : (object as R2ObjectBody).body;
@@ -117,7 +117,7 @@ async function handleHistory(url: URL, bucket: R2Bucket, isHead: boolean): Promi
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>cv.kutzen.org — Snapshot History</title>
+  <title>Papertrail — Snapshot History</title>
   <style>
     body { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; max-width: 52rem; margin: 2.5rem auto; padding: 0 1rem; color: #111; line-height: 1.5; }
     h1 { font-size: 1.15rem; margin-bottom: 0.5rem; }
@@ -129,7 +129,7 @@ async function handleHistory(url: URL, bucket: R2Bucket, isHead: boolean): Promi
   </style>
 </head>
 <body>
-  <h1>cv.kutzen.org — Snapshot History</h1>
+  <h1>Papertrail — Snapshot History</h1>
   <p>Live aliases: <a href="/">/</a>, <a href="/cv">/cv</a> (CV) · <a href="/resume">/resume</a> · <a href="/history?format=json">JSON</a></p>
   <table>
     <thead><tr><th>Snapshot</th><th>Uploaded (UTC)</th><th>Size</th></tr></thead>
@@ -163,11 +163,11 @@ export default {
     const pathname = url.pathname;
 
     if (pathname === '/' || pathname === '/cv') {
-      return servePdf(env.BUCKET, 'latest/cv.pdf', 'Dalton_Kutzen-CV.pdf', LIVE_CACHE_CONTROL, isHead);
+      return servePdf(env.BUCKET, 'latest/cv.pdf', 'Jordan_Avery-CV.pdf', LIVE_CACHE_CONTROL, isHead);
     }
 
     if (pathname === '/resume') {
-      return servePdf(env.BUCKET, 'latest/resume.pdf', 'Dalton_Kutzen-Resume.pdf', LIVE_CACHE_CONTROL, isHead);
+      return servePdf(env.BUCKET, 'latest/resume.pdf', 'Jordan_Avery-Resume.pdf', LIVE_CACHE_CONTROL, isHead);
     }
 
     if (pathname === '/robots.txt') {

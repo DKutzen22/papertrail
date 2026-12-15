@@ -1,10 +1,11 @@
-name = "cv-kutzen-org"
+name = "papertrail-demo"
 main = "src/index.ts"
 compatibility_date = "2026-12-01"
 
-[[routes]]
-pattern = "cv.kutzen.org"
-custom_domain = true
+# Uncomment and set your custom domain when deploying to production:
+# [[routes]]
+# pattern = "cv.example.com"
+# custom_domain = true
 
 [[r2_buckets]]
 binding = "BUCKET"

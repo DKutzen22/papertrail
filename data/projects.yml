@@ -1,13 +1,17 @@
-- title: "[Phantom — Bacteriophage Analysis Workflow](https://github.com/dkutzen22/phantom)"
-  dates: "Jun 2026 – Present"
+- title: "[HelixFlow — Viral Genome Annotation Engine](https://github.com/jordan-avery-example/helixflow)"
+  dates: "2024 – Present"
   details:
-    - "Modular Snakemake pipeline for phage genome annotation and downstream comparative analysis."
-    - "Uses isolated Conda environments and declarative workflow rules to make runs reproducible across systems."
+    - "Modular Snakemake and Apptainer workflow for automated viral assembly QC, ORF prediction, and normalized SQLite export."
   show_in: [resume, cv]
 
-- title: "[Self-Hosted Systems and Infrastructure](https://github.com/dkutzen22)"
-  dates: "Dec 2025 - Present"
+- title: "[LumenBrowse — Comparative Genomics Viewer](https://github.com/jordan-avery-example/lumenbrowse)"
+  dates: "2025 – Present"
   details:
-    - "Built a Linux-based environment for code hosting, containers, services, and research project organization."
-    - "Applied infrastructure-as-code and documentation practices to reduce configuration drift."
+    - "R Shiny and SQLite web workbench for interactive synteny visualization, annotation curation, and multi-format export."
+  show_in: [resume, cv]
+
+- title: "[Papertrail — Résumé as Code](https://github.com/jordan-avery-example/papertrail)"
+  dates: "2025 – Present"
+  details:
+    - "Quarto and Typst publishing template with automated Cloudflare R2 snapshot archival and versioned history indexing."
   show_in: [cv]
